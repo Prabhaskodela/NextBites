@@ -4,7 +4,11 @@ import type { Recipe } from "../data/recipes";
 // A typed, reusable card. Give it a recipe, it renders the tile.
 export default function RecipeCard({ recipe }: { recipe: Recipe }) {
   return (
-    <Link href={`/recipe/${recipe.id}`} className="card">
+    <Link
+      href={`/recipe/${recipe.id}`}
+      className="card"
+      aria-label={`View ${recipe.title} recipe`}
+    >
       <div className="card-art" data-cuisine={recipe.cuisine}>
         <span>{recipe.emoji}</span>
       </div>
@@ -20,3 +24,4 @@ export default function RecipeCard({ recipe }: { recipe: Recipe }) {
     </Link>
   );
 }
+

@@ -28,17 +28,20 @@ jobs:
         with:
           node-version: 20
           cache: npm
+          cache-dependency-path: nextbites-main/package-lock.json
 
       - name: Install dependencies
         run: npm ci
+        working-directory: nextbites-main
 
       - name: Build Next.js
         run: npm run build
+        working-directory: nextbites-main
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./out
+          path: ./nextbites-main/out
 
   deploy:
     environment:
@@ -53,3 +56,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+

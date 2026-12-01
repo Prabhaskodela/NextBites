@@ -7,7 +7,9 @@ export type Recipe = {
   minutes: number;
   difficulty: "Easy" | "Medium" | "Hard";
   blurb: string;
+  /** Ingredient names and quantities displayed on the recipe detail page. */
   ingredients: string[];
+  /** Ordered preparation instructions displayed on the recipe detail page. */
   steps: string[];
   highlight?: boolean;
 };
@@ -264,5 +266,6 @@ export const recipes: Recipe[] = [
 ];
 
 export function getRecipe(id: string): Recipe | undefined {
-  return recipes.find((recipe) => recipe.id === id);
+  return recipes.find(({ id: recipeId }) => recipeId === id);
 }
+
