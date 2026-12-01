@@ -40,7 +40,7 @@ export default async function RecipePage({
       <div className="detail-cols">
         <section>
           <h2>Ingredients</h2>
-          <ul className="ing">
+          <ul className="ing" aria-label="Recipe ingredients">
             {recipe.ingredients.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -48,7 +48,7 @@ export default async function RecipePage({
         </section>
         <section>
           <h2>Method</h2>
-          <ol className="steps">
+          <ol className="steps" aria-label="Recipe steps">
             {recipe.steps.map((step) => (
               <li key={step}>{step}</li>
             ))}
@@ -58,3 +58,4 @@ export default async function RecipePage({
     </main>
   );
 }
+
