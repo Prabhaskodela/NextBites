@@ -7,8 +7,13 @@ export function generateStaticParams() {
   return recipes.map((recipe) => ({ id: recipe.id }));
 }
 
-export default function RecipePage({ params }: { params: { id: string } }) {
-  const recipe = getRecipe(params.id);
+export default async function RecipePage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const recipe = getRecipe(id);
   if (!recipe) notFound();
 
   return (
@@ -35,7 +40,7 @@ export default function RecipePage({ params }: { params: { id: string } }) {
       <div className="detail-cols">
         <section>
           <h2>Ingredients</h2>
-          <ul className="ing">
+          <ul className="ing" aria-label="Recipe ingredients">
             {recipe.ingredients.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -43,7 +48,7 @@ export default function RecipePage({ params }: { params: { id: string } }) {
         </section>
         <section>
           <h2>Method</h2>
-          <ol className="steps">
+          <ol className="steps" aria-label="Recipe steps">
             {recipe.steps.map((step) => (
               <li key={step}>{step}</li>
             ))}
@@ -53,3 +58,4 @@ export default function RecipePage({ params }: { params: { id: string } }) {
     </main>
   );
 }
+

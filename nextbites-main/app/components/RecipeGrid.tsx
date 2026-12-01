@@ -7,12 +7,12 @@ import type { Recipe } from "../data/recipes";
 // Client component: a search box that filters the recipe grid live.
 export default function RecipeGrid({ recipes }: { recipes: Recipe[] }) {
   const [query, setQuery] = useState("");
+  const normalizedQuery = query.trim().toLowerCase();
 
-  const visible = recipes.filter((recipe) =>
-    (recipe.title + " " + recipe.cuisine)
-      .toLowerCase()
-      .includes(query.toLowerCase())
-  );
+  const visibleRecipes = recipes.filter((recipe) => {
+    const searchableText = `${recipe.title} ${recipe.cuisine}`.toLowerCase();
+    return searchableText.includes(normalizedQuery);
+  });
 
   return (
     <>
@@ -25,13 +25,13 @@ export default function RecipeGrid({ recipes }: { recipes: Recipe[] }) {
         />
       </div>
 
-      {visible.length === 0 ? (
-        <p className="empty">
+      {visibleRecipes.length === 0 ? (
+        <p className="empty" role="status">
           No recipes match “{query}”. Try another search.
         </p>
       ) : (
         <div className="grid">
-          {visible.map((recipe) => (
+          {visibleRecipes.map((recipe) => (
             <RecipeCard key={recipe.id} recipe={recipe} />
           ))}
         </div>
@@ -39,3 +39,4 @@ export default function RecipeGrid({ recipes }: { recipes: Recipe[] }) {
     </>
   );
 }
+
